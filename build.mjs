@@ -3,6 +3,9 @@ import { build } from 'esbuild'; import fs from 'fs'; import path from 'path'; i
 const root = path.dirname(fileURLToPath(import.meta.url)), rd = f => fs.readFileSync(path.join(root, f), 'utf8'), b64 = f => fs.readFileSync(path.join(root, 'node_modules/@fontsource', f)).toString('base64');
 const face = (n, w, f) => `@font-face{font-family:${n};font-weight:${w};font-display:block;src:url(data:font/woff2;base64,${b64(f)}) format('woff2')}`;
 fs.rmSync(path.join(root, 'public'), { recursive: true, force: true }); fs.mkdirSync(path.join(root, 'public'));
+// Recorded announcer lines are kept in clips/ and committed, so a publish never records them again. The games look for them in node_modules/.cache/voice.
+const clips = path.join(root, 'node_modules/.cache/voice'); fs.mkdirSync(path.join(root, 'clips'), { recursive: true }); fs.mkdirSync(path.dirname(clips), { recursive: true });
+if (!fs.lstatSync(clips, { throwIfNoEntry: false })?.isSymbolicLink()) { fs.rmSync(clips, { recursive: true, force: true }); fs.symlinkSync('../../clips', clips); }
 const games = []; let fonts = ''; const shim = (await build({ entryPoints: [path.join(root, 'hub/shim.js')], minify: true, target: 'es2017', write: false })).outputFiles[0].text.trim();
 for (const id of fs.readdirSync(path.join(root, 'games'))) {
   const dir = path.join(root, 'games', id); if (!fs.existsSync(dir + '/game.json')) continue;

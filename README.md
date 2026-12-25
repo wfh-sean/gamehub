@@ -4,13 +4,16 @@ Party games for one TV and everybody's phones. Play at https://tvgames.vercel.ap
 
 - `hub/` is the shelf itself: party codes, the TV page and the phone controls.
 - `games/<id>/` is one folder per game. [ADDING-GAMES.md](ADDING-GAMES.md) says what a new one needs.
+- `clips/` holds the announcers' recorded lines.
 
 ## Build
 
     npm install
     node build.mjs
 
-The finished site lands in `public/`. The first build also downloads a free voice model to record the announcers, so it takes longer. Later builds reuse the recordings.
+The finished site lands in `public/`.
+
+The announcers' lines are already recorded, one small file each in `clips/`. When a game gets new lines, the next build downloads a free voice model and records just those. Commit the new files too, or every publish has to record them again.
 
 ## Publish
 

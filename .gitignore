@@ -6,3 +6,7 @@ node_modules
 # so add a line like !/games/my-game/public for it.
 /games/*/public
 /games/*/voice.mjs
+
+# Packed from clips/ by the build.
+/games/house-rules/art/voice.bin
+/games/house-rules/art/voice.json
