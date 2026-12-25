@@ -1,0 +1,13 @@
+# Turns five spoken words into the crossing guard's sing-song: same voice, new notes, a slightly smaller mouth.
+#   python3 score/chant.py <folder with c_red_0.mp3 c_green_0.mp3 c_1_0.mp3 c_2_0.mp3 c_3_0.mp3>
+import sys, subprocess, numpy as np, pyworld as pw
+SR = 24000; D = sys.argv[1]; N = {'E4': 329.63, 'G4': 392., 'A4': 440., 'D4': 293.66}
+W = {'red': ('c_red_0', [(0, 'G4'), (.40, 'E4')], 1.05), 'green': ('c_green_0', [(0, 'G4'), (.47, 'E4')], 1.05), 'one': ('c_1_0', [(0, 'A4')], 1.1), 'two': ('c_2_0', [(0, 'G4')], 1.1), 'three': ('c_3_0', [(0, 'E4')], 1.35)}
+for k, (f, notes, slow) in W.items():
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/{f}.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f64le', '-'], capture_output=True, check=True).stdout, np.float64); e = np.convolve(np.abs(x), np.ones(480) / 480, 'same'); on = np.where(e > e.max() * .035)[0]; x = np.ascontiguousarray(x[max(0, on[0] - 480):on[-1] + 1500])
+    f0, t = pw.harvest(x, SR, f0_floor=90, f0_ceil=600); f0 = pw.stonemask(x, f0, t, SR); sp = pw.cheaptrick(x, f0, t, SR); ap = pw.d4c(x, f0, t, SR); n = len(f0); tgt = np.zeros(n)
+    for i in range(n): p = i / n; q = [m for (a, m) in notes if p >= a][-1]; tgt[i] = N[q]
+    ker = np.hanning(11); ker /= ker.sum(); tgt = np.exp(np.convolve(np.pad(np.log(tgt), 5, 'edge'), ker, 'valid')); tgt *= 1 + .012 * np.sin(2 * np.pi * 5.4 * np.arange(n) * .005) * np.clip(np.arange(n) / 30, 0, 1); tgt *= 1 + .05 * np.exp(-np.arange(n) / 6)   # a little scoop down onto the note
+    g = np.where(f0 > 0, tgt, 0.); w = 1.13; m = sp.shape[1]; src = np.clip(np.arange(m) / w, 0, m - 1); lo = np.floor(src).astype(int); fr = src - lo; hi = np.minimum(lo + 1, m - 1); sp2 = sp[:, lo] * (1 - fr) + sp[:, hi] * fr; ap2 = ap[:, lo] * (1 - fr) + ap[:, hi] * fr
+    j = np.clip(np.round(np.arange(int(n * slow)) / slow).astype(int), 0, n - 1); y = pw.synthesize(np.ascontiguousarray(g[j]), np.ascontiguousarray(sp2[j]), np.ascontiguousarray(ap2[j]), SR); y[:120] *= np.linspace(0, 1, 120); y[-900:] *= np.linspace(1, 0, 900); y = y / np.sqrt((y ** 2).mean()) * .16; y = np.tanh(y * 1.4) / 1.4
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'highpass=f=260,equalizer=f=2600:t=q:w=1:g=4', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '80k', f'art/chant/{k}.mp3'], input=y.astype('<f8').tobytes(), check=True); q, _ = pw.harvest(y, SR); print(k, round(len(y) / SR, 2), 's, notes', [round(float(np.median(q[int(a * len(q)) + 8:int(b * len(q)) - 8][q[int(a * len(q)) + 8:int(b * len(q)) - 8] > 0]))) for a, b in ([(0, .4), (.5, 1)] if len(notes) > 1 else [(0, 1)])])

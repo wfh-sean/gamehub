@@ -15,6 +15,7 @@
     "@fontsource/overpass": "5.3.1",
     "@fontsource/righteous": "5.3.1",
     "@fontsource/shrikhand": "5.3.1",
+    "@fontsource/special-elite": "6.0.0",
     "@fontsource/yellowtail": "5.3.1",
     "esbuild": "0.28.2",
     "kokoro-js": "1.2.1",

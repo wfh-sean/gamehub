@@ -1,0 +1,1 @@
+{ "order": 0.3, "name": "Paid in Full", "tag": "A hundred people in debt. Six kids’ games. One million dollars.", "how": "Survive the playground, vote on whether to keep going, and get home debt-free.", "min": 1, "max": 8, "time": "15 to 25 min", "color": "#c9201f", "build": "node build.mjs", "live": ["paid-in-full-live", "paid-in-full-redo"] }

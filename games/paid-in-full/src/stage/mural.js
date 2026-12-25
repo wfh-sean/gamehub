@@ -1,0 +1,5 @@
+// The painted walls: a kid's idea of a perfect day, on seamed panels.
+export const MURAL = `vec3 mural(vec3 p,vec3 g,vec3 base){float u=abs(g.x)>abs(g.z)?p.z*sign(g.x):p.x*-sign(g.z),y=p.y;vec3 c=mix(vec3(.90,.76,.58),vec3(.36,.63,.78),smoothstep(2.5,11.,y));c=mix(c,vec3(.20,.47,.72),smoothstep(9.,22.,y));
+float h=3.1+1.5*sin(u*.13+1.)+.7*sin(u*.31),h2=1.9+1.*sin(u*.17+3.3)+.5*sin(u*.41+1.);c=mix(vec3(.40,.60,.42),c,smoothstep(h-.03,h+.03,y));c=mix(vec3(.30,.52,.34)*(1.+.12*vn(vec2(u,y)*3.)),c,smoothstep(h2-.03,h2+.03,y));
+if(g.z>.5&&p.z<-30.){float w=mix(14.6,1.1,clamp(y/h2*1.02,0.,1.)),x=abs(p.x);if(y<h2){float e=smoothstep(w+.05,w-.05,x);vec3 r=vec3(.62,.25,.24);float z=1./(1.06-clamp(y/h2,0.,1.));float s=step(fract(z*1.7+.2),.5)*step(x,w*.94);r=mix(r,vec3(.84,.78,.66),s*.9);c=mix(c,r,e);}}
+vec2 s=vec2(u,y)/vec2(4.,5.),f=abs(fract(s+.5)-.5)*vec2(4.,5.);float j=min(f.x,f.y);c*=1.-.38*(1.-smoothstep(.008,.03,j));c*=.96+.06*h1(floor(s+.5));vec2 sc=abs(fract(s+.5)-.5)*vec2(4.,5.)-.16;c*=1.-.35*smoothstep(.035,.02,length(sc));return c;}`;

@@ -10,3 +10,5 @@ node_modules
 # Packed from clips/ by the build.
 /games/house-rules/art/voice.bin
 /games/house-rules/art/voice.json
+games/paid-in-full/art/voice.bin
+games/paid-in-full/art/voice.json

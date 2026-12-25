@@ -15,6 +15,8 @@ export function carInto(k, c) {
 }
 export function person() { const k = new Kit(); k.lathe(0, 0, 0, [[.02, 0], [.034, .02], [.03, .075], [.042, .13], [.022, .152]], P('#ffffff', .8), { seg: 6 }); k.sph(0, .172, 0, .025, { ...P('#c99a78', .7), e: 1 }, { seg: 6 }); return k.done(); }
 export function cactus() { const k = new Kit(), m = P('#4c7a3c', .9); k.lathe(0, 0, 0, [[.05, 0], [.06, .2], [.055, .42], [.03, .5], [0, .52]], m, { seg: 8 }); for (const [s, y, h] of [[1, .2, .2], [-1, .13, .26]]) { k.tube([[s * .04, y, 0], [s * .12, y + .01, 0], [s * .145, y + .06, 0], [s * .145, y + h, 0]], .034, m, { seg: 6 }); k.sph(s * .145, y + h, 0, .034, m, { seg: 6 }); } return k.done(); }
+// A low tub of flowers, for where a palm would be in the way.
+export function tub() { const k = new Kit(); k.lathe(0, 0, 0, [[.2, 0], [.29, .17], [.25, .19], [0, .17]], P('#efe6d4', .6), { seg: 12 }); k.sph(0, .17, 0, .21, { k: K.LEAF, c: '#4f7d33', r: .9 }, { seg: 8, sy: .5 }); ['#ff6f91', '#ffd04a', '#ffffff', '#ff8a3a', '#ff6f91', '#c86bff', '#ffd04a'].forEach((c, i) => { const a = i * .9, d = i ? .15 : 0; k.sph(Math.cos(a) * d, .25 + (i ? 0 : .03), Math.sin(a) * d, .055, { ...P(c, .8), e: 1 }, { seg: 6 }); }); return k.done(); }
 export function shrub() { const k = new Kit(), m = { k: K.LEAF, c: '#4f7d33', r: .9 }; k.sph(0, .06, 0, .1, m, { seg: 7, sy: .8 }); k.sph(.08, .05, .03, .075, m, { seg: 6, sy: .8 }); k.sph(-.06, .045, .05, .07, m, { seg: 6, sy: .8 }); return k.done(); }
 // Real-size things on the table. A poker chip is as wide as a small casino, which is what sells the scale.
 export function tabletop(k) {

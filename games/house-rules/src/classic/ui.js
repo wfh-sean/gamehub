@@ -1,0 +1,17 @@
+// Bits the Classic TV and phones share: stars, pictures, rent tables, and the story of the last few turns.
+import { PLACES, SETS, RIDE, BILL } from './data.js'; import { DECKS } from './cards.js'; import { SIZE } from './sizes.js'; import { money, who } from '../ui.js';
+export const shot = (c, l = 0) => `art/c${c}-${c < 18 ? SIZE[l] : 1}.webp`, dcol = c => SETS[PLACES[c].d].band, dname = c => SETS[PLACES[c].d].name;
+export const stars = (l, all = 1) => `<span class='st ${l > 4 ? 'top' : ''}'>${[1, 2, 3, 4, 5].map(i => i <= l || all ? `<i class='${i <= l ? 'on' : ''}'></i>` : '').join('')}</span>`;
+// Rows of [label, amount]. Whatever applies right now gets marked: n is the number of stars, or how many of the kind the owner has.
+export const rents = (c, now = -1, full = 0, heat = 1) => { const p = PLACES[c]; return p.k === 'casino' ? p.rent.map((r, i) => [i ? stars(i, 0) : full ? 'No stars, all three owned' : 'No stars', money(r * heat * (!i && full ? 2 : 1)), now === i]) : p.k === 'station' ? [1, 2, 3, 4].map(n => [n > 1 ? `Owns ${n} stations` : 'Owns 1 station', money(RIDE[n] * heat), now === n]) : [['Owns one utility', `${BILL[1] * heat} × the dice`, now === 1], ['Owns both', `${BILL[2] * heat} × the dice`, now === 2]]; };
+export const table = (c, now, full, heat) => `<table class=rents>${rents(c, now, full, heat).map(([a, b, on]) => `<tr class='${on ? 'now' : ''}'><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
+const nth = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'], bag = o => [...o.c.map(c => PLACES[c].short), o.cash ? money(o.cash) : '', o.keep ? (o.keep > 1 ? 'two get-out cards' : 'a get-out card') : ''].filter(Boolean).join(', ') || 'nothing';
+export { nth, bag };
+// One line per thing that happened. P are the players, me is the reader (or -1 on the TV).
+export const tell = (e, P, me = -1) => {
+  const W = i => i === me ? '<b>You</b>' : P[i] ? who(P[i]) : 'Somebody', w = i => i === me ? '<b>you</b>' : W(i), c = e.c != null && PLACES[e.c] ? PLACES[e.c].short : ''; switch (e.k) {
+    case 'buy': return `${W(e.i)} bought ${c} for ${money(e.a)}.`; case 'won': return `${W(e.i)} won ${c} at auction for ${money(e.a)}.`; case 'nosale': return `Nobody wanted ${c}.`; case 'rent': return `${W(e.i)} landed on ${c}. ${money(e.a)} to ${w(e.j)}.`; case 'card': return `${W(e.i)} drew a ${DECKS[e.deck].n} card.`; case 'tax': return `${W(e.i)} paid ${money(e.a)} in taxes.`; case 'jack': return `${W(e.i)} hit the Jackpot for ${money(e.a)}.`;
+    case 'jail': return `${W(e.i)} got sent to Security.`; case 'free': return `${W(e.i)} got out of Security.`; case 'set': return `${W(e.i)} took all of ${SETS[e.d].name}.`; case 'build': return `${W(e.i)} built ${c} up to ${e.l === 1 ? '1 star' : e.l + ' stars'}.`; case 'sell': return `${W(e.i)} sold a star off ${c}.`; case 'strip': return `${W(e.i)} sold every star on ${SETS[e.d].name}.`; case 'mort': return `${W(e.i)} mortgaged ${c}.`; case 'unmort': return `${W(e.i)} paid off ${c}.`;
+    case 'deal': return `${W(e.i)} traded ${bag(e.x)} for ${bag(e.y)} from ${w(e.j)}.`; case 'bust': return e.j >= 0 ? `${W(e.i)} went broke. Everything went to ${w(e.j)}.` : `${W(e.i)} went broke. The bank sells the rest.`; case 'last': return 'Last round. One more turn each.'; case 'heat': return e.x === 2 ? 'It’s late. Every rent is doubled.' : `It’s very late. Every rent is ${e.x} times as high.`; } return '';
+};
+

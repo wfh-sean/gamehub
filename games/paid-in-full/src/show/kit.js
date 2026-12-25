@@ -1,0 +1,28 @@
+// The cast, the cameras, and small tools every scene uses.
+import { POSE } from '../stage/people.js'; import { B } from '../stage/rig.js'; import { PINS } from '../data.js';
+export { POSE, B }; export const R = Math.random, rf = (a, b) => a + R() * (b - a), cl = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, k) => a + (b - a) * k, ss = k => { k = cl(k, 0, 1); return k * k * (3 - 2 * k); }, out3 = k => 1 - (1 - cl(k, 0, 1)) ** 3, turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), PI = Math.PI, pick = a => a[Math.floor(R() * a.length)];
+// 100 people with fixed faces, one per number, and a dozen crossing guards.
+export function Cast(S) {
+  const C = S.crowd, M = [null], G = []; for (let n = 1; n <= 100; n++) M.push(C.add({ n, vis: false })); for (let i = 0; i < 12; i++) G.push(C.add({ kind: 'guard', s: 1.05, vis: false, n: 0 }));
+  const look = (o, q) => { let d = 0; for (const k in q) if (o[k] !== q[k]) { o[k] = q[k]; d = 1; } if (d) C.paint(o); };
+  return { M, G, look, all: f => { for (let n = 1; n <= 100; n++) f(M[n], n); }, clear() { for (const o of C.list) { o.vis = false; o.y = 0; o.ox = o.oy = o.oz = 0; o.go = null; o.fx = null; o.ph = o.ph || R() * 6.28; } G.forEach(o => look(o, { red: 0 })); },
+    // Which numbers wear a pinnie right now.
+    pins(P) { const on = {}; P.forEach(p => { if (!p.gone) on[p.num] = PINS[p.c].c; }); for (let n = 1; n <= 100; n++) look(M[n], { pin: on[n] || 0, n }); }, fear(v, f) { for (let n = 1; n <= 100; n++) if (M[n].vis && (!f || f(M[n], n))) look(M[n], { fear: v }); } };
+}
+// Walk somewhere, then stand there. o.go = { x, z, v, ry, then }
+export const walk = (o, dt, idle) => { const g = o.go; if (!g) { idle && idle(o); return false; } const dx = g.x - o.x, dz = g.z - o.z, l = Math.hypot(dx, dz), st = (g.v || 1.4) * dt; if (l <= st + .01) { o.x = g.x; o.z = g.z; if (g.ry != null) o.endRy = g.ry; o.go = null; o.face = g.ry; g.then && g.then(o); idle && idle(o); return false; } o.x += dx / l * st; o.z += dz / l * st; o.ry += turn(o.ry, Math.atan2(dx, dz)) * Math.min(1, dt * 10); o.ph += st * 2.5; POSE.run(o, o.ph, cl((g.v || 1.4) / 3.2, .12, 1)); return true; };
+export const face = (o, ry, dt, k = 6) => { o.ry += turn(o.ry, ry) * Math.min(1, dt * k); };
+// Arms behind the back, the way guards stand.
+export const guard = (o, t, v) => { POSE.stand(o, t, v); const p = o.pose; p[B.LUA * 3] = .35; p[B.RUA * 3] = .35; p[B.LFA * 3] = p[B.RFA * 3] = 1.2; p[B.LUA * 3 + 2] = p[B.RUA * 3 + 2] = -.9; p[B.HEA * 3] = p[B.HEA * 3 + 1] = 0; };
+// Camera: shots are little functions of time that say where to stand and where to look.
+export function Cam(S) {
+  const c = S.G.cam, st = { p: [0, 3, 14], t: [0, 2, -6], f: 44, fo: 0, b: 0, l: 0 }; let fn = null, tt = 0, from = null, bl = 0, id = '', clock = 0, kick = 0; const copy = q => ({ p: [...q.p], t: [...q.t], f: q.f, fo: q.fo, b: q.b, l: q.l });
+  const C = { st, get id() { return id; }, get age() { return tt; }, shake(v) { kick = Math.max(kick, v); }, cut(f, name = '') { fn = f; tt = 0; from = null; id = name; }, to(f, blend = 1.4, name = '') { from = copy(st); bl = blend; fn = f; tt = 0; id = name; },
+    step(dt) { clock += dt; tt += dt; if (fn) { const q = fn(tt) || st, k = from ? ss(tt / bl) : 1, d3 = Math.hypot(q.p[0] - q.t[0], q.p[1] - q.t[1], q.p[2] - q.t[2]), fo = q.fo || d3; for (let i = 0; i < 3; i++) { st.p[i] = from ? mix(from.p[i], q.p[i], k) : q.p[i]; st.t[i] = from ? mix(from.t[i], q.t[i], k) : q.t[i]; } st.f = from ? mix(from.f, q.f || 44, k) : q.f || 44; st.fo = from ? mix(from.fo || fo, fo, k) : fo; st.b = from ? mix(from.b, q.b || 0, k) : q.b || 0; { const l = q.l == null ? (q.b || 0) * 1.1 : q.l; st.l = from ? mix(from.l, l, k) : l; S.U.fill.value = st.l * (S.cur && S.cur.D.fill != null ? S.cur.D.fill : .8); } if (k >= 1) from = null; } kick *= Math.exp(-dt * 5); const n = (a, b) => Math.sin(clock * a + b) * .5 + Math.sin(clock * a * 2.3 + b * 3) * .3, w = .012, d = Math.hypot(st.p[0] - st.t[0], st.p[1] - st.t[1], st.p[2] - st.t[2]) * .0032, j = () => (R() - .5) * kick; c.position.set(st.p[0] + n(.7, 1) * w, st.p[1] + n(.9, 2) * w, st.p[2] + n(.6, 3) * w); if (Math.abs(c.fov - st.f) > .01) { c.fov = st.f; c.updateProjectionMatrix(); } c.lookAt(st.t[0] + n(.8, 4) * d + j() * d * 30, st.t[1] + n(.65, 5) * d + j() * d * 30, st.t[2]); S.G.focus = st.fo; S.G.blur = st.b; } };
+  return C;
+}
+// Things that happen later in a scene, on the game's own clock.
+export const Cues = () => { let L = [], t = 0; return { at: (d, f) => { L.push({ t: t + d, f }); }, clear: () => { L = []; }, step(dt) { t += dt; for (let i = 0; i < L.length; i++) if (L[i].t <= t) { const q = L.splice(i--, 1)[0]; q.f(); } } }; };
+// Down through a trapdoor: the floor goes, they hang for a moment, then they drop.
+export const drop = (o, x, z) => { o.fx = { k: 'drop', t: 0, y0: o.y || 0, sp: rf(-1.2, 1.2) }; }, launch = o => { o.fx = { k: 'up', t: 0, y0: o.y || 0, sp: rf(-5, 5) }; }, tumble = (o, vx, vz, vy = 0) => { o.fx = { k: 'fall', t: 0, y0: o.y || 0, vx, vz, vy, sp: rf(-2, 2) }; };
+export const effect = (o, dt, low = -9) => { const f = o.fx; if (!f) return false; f.t += dt; if (f.k === 'drop') { const t = Math.max(0, f.t - .14); o.y = f.y0 - 5.2 * t * t; if (f.t > .06) POSE.fall(o, f.t, o.v); o.ry += f.sp * dt; } if (f.k === 'up') { const t = f.t; o.y = f.y0 + 13 * t - 1.2 * t * t; POSE.fall(o, t * 1.2, o.v); o.ry += f.sp * dt; if (o.y > 7.6) o.vis = false; } if (f.k === 'fall') { const t = f.t; o.x += f.vx * dt; o.z += f.vz * dt; o.y = f.y0 + f.vy * t - 4.9 * t * t; POSE.fall(o, t, o.v); o.ry += f.sp * dt; } if (o.y < low) o.vis = false; return true; };
