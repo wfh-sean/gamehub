@@ -1,0 +1,1 @@
+{ "order": 0.7, "name": "North Pole Party", "tag": "Roll the dice, steal the stars and beat everyone at 20 minigames.", "how": "A 3D board on the TV, minigames on your phone", "min": 2, "max": 10, "time": "25 to 60 min", "color": "#1c5a7a", "build": "node ../naughty-list/build.mjs board" }

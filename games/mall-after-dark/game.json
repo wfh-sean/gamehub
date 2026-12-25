@@ -1,0 +1,1 @@
+{ "order": 3, "name": "Mall After Dark", "tag": "Get the power back on before dawn. One of your friends is a mannequin.", "how": "Secret roles, thumb jobs and a lot of accusing", "min": 4, "max": 12, "time": "10 to 15 min", "color": "#5b2a8c", "build": "node build.mjs", "font": ["Righteous", "righteous/files/righteous-latin-400-normal.woff2"], "live": ["mad"] }

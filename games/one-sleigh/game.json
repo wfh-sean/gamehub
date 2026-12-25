@@ -1,0 +1,1 @@
+{ "order": 0.5, "name": "One Sleigh, Bad Crew", "tag": "It's Christmas Eve. Everybody flies the same sleigh, badly.", "how": "Each phone runs one job. Then everyone swaps.", "min": 1, "max": 8, "time": "7 to 9 min", "color": "#a3282b", "build": "node build.mjs", "font": ["OleoScript", "oleo-script/files/oleo-script-latin-700-normal.woff2"], "live": ["sleigh"] }

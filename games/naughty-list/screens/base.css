@@ -1,0 +1,91 @@
+/* Shared look: North Pole paperwork on flannel. Fonts are bundled so the game works offline.
+   Shrikhand and Atkinson Hyperlegible are under the SIL Open Font License. */
+@font-face { font-family: 'Shrikhand'; src: url('/fonts/shrikhand.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/fonts/atkinson-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/fonts/atkinson-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('/fonts/atkinson-700-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
+:root {
+  --spruce: #0d3125;
+  --spruce-2: #134434;
+  --spruce-3: #1b5a45;
+  --paper: #fffdf6;
+  --paper-line: #d9e6f2;
+  --manila: #e7c66b;
+  --manila-dark: #c9a443;
+  --stamp: #d7263d;
+  --stamp-dark: #a5182b;
+  --tinsel: #f3b61f;
+  --mint: #23a566;
+  --ink: #1f1b16;
+  --ink-soft: #5b5348;
+  --snow: #ffffff;
+  --display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+  --text: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--text);
+  color: var(--snow);
+  background-color: var(--spruce);
+  /* Flannel tartan: two soft green bands, thin gold and red threads */
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(243, 182, 31, .07) 46px 48px, transparent 48px 120px, rgba(215, 38, 61, .08) 120px 123px, transparent 123px 160px),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(243, 182, 31, .07) 46px 48px, transparent 48px 120px, rgba(215, 38, 61, .08) 120px 123px, transparent 123px 160px),
+    repeating-linear-gradient(90deg, rgba(19, 68, 52, .55) 0 40px, transparent 40px 80px),
+    repeating-linear-gradient(0deg, rgba(19, 68, 52, .55) 0 40px, transparent 40px 80px);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 4px solid var(--tinsel); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .15), 0 18px 40px -12px rgba(0, 0, 0, .55);
+}
+.ruled {
+  background-image: linear-gradient(var(--paper) 0, var(--paper) calc(100% - 1px), var(--paper-line) calc(100% - 1px));
+  background-size: 100% 2.2em;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 .14em var(--c, var(--tinsel));
+  line-height: 1;
+}
+
+/* The rubber stamp */
+.stamp {
+  font-family: var(--display);
+  color: var(--stamp);
+  border: .12em solid currentColor;
+  border-radius: .18em;
+  padding: .05em .35em .1em;
+  display: inline-block;
+  transform: rotate(-8deg);
+  mix-blend-mode: multiply;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  -webkit-mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, .75) 61%, #000 72%);
+  mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, .75) 61%, #000 72%);
+}
+.stamp.green { color: var(--mint); }
+.stamp.gold { color: #b07d00; }
+.stamp.slam { animation: slam .42s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes slam {
+  0% { transform: rotate(-14deg) scale(2.6); opacity: 0; }
+  60% { transform: rotate(-7deg) scale(.92); opacity: 1; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

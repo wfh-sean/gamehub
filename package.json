@@ -1,0 +1,26 @@
+{
+  "name": "hoosier-hustle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "1.2.7",
+    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@fontsource/bevan": "5.3.1",
+    "@fontsource/bowlby-one": "5.3.1",
+    "@fontsource/jost": "5.3.1",
+    "@fontsource/oleo-script": "5.3.1",
+    "@fontsource/overpass": "5.3.1",
+    "@fontsource/righteous": "5.3.1",
+    "@fontsource/shrikhand": "5.3.1",
+    "@fontsource/yellowtail": "5.3.1",
+    "esbuild": "0.28.2",
+    "kokoro-js": "1.2.1",
+    "onnxruntime-node": "1.31.1",
+    "phonemizer": "1.2.1",
+    "qrcode-generator": "2.0.4",
+    "three": "0.188.0"
+  }
+}

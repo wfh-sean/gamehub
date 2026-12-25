@@ -1,0 +1,8 @@
+node_modules
+.vercel
+/public
+
+# Made by each game's build. A game with no build step ships its own public/ folder,
+# so add a line like !/games/my-game/public for it.
+/games/*/public
+/games/*/voice.mjs

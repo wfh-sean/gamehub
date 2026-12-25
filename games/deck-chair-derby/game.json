@@ -1,0 +1,1 @@
+{ "order": 2, "name": "Deck Chair Derby", "tag": "Race ridiculous passengers across a cruise ship for the last lounge chair.", "how": "Doodle a racer, bet your chips, cause trouble", "min": 2, "max": 12, "time": "9 to 12 min", "color": "#0f8f9c", "build": "node build.mjs", "font": ["Shrikhand", "shrikhand/files/shrikhand-latin-400-normal.woff2"] }

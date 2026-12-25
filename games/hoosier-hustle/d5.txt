@@ -1,0 +1,1 @@
+}${st}</style></head><body><noscript>This game needs JavaScript.</noscript><script>${r.outputFiles[0].text.replace(/<¦/script/g,¨<¦¦/script¨)}<¦/script></body></html>`),console.log(¨BUILT¨,fs.statSync(¨public/index.html¨).size,¨voice¨,at,Object.keys(idx).length,¨clips¨);

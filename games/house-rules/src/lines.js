@@ -1,0 +1,48 @@
+// Ray, your host. Recorded when the game is built. Casino names are separate clips, so "Sold!" can be followed by any of them.
+import { CASINOS, DISTRICTS } from './data.js'; import { RULES, LUCKY, NEWS } from './cards.js';
+export const LINES = {
+  lobby: ["Good evening, and welcome to the desert. I'm Ray. I'll be your host, your banker, and technically your landlord.", "Welcome to House Rules. Eighteen casinos, one street, and somebody at this table is about to stop speaking to somebody else.", "Pick a piece, folks. The Tourist is the good one. The Tourist is always the good one."],
+  back: ["Look who came back. Everything's right where you left it. Including the grudges."],
+  draft: ["Everybody gets a first casino. You're paying for it. This isn't a charity.", "Pick a casino, and pick a secret goal. Keep the goal to yourself. That's what secret means."],
+  first: ["Good morning! Day one. Roll your three dice and keep two. Where you land is your own fault.", "Rise and shine. Three dice, keep two. If you own the place, watch the door. Nobody's going to do it for you."],
+  roll: ["New day. Same bad decisions.", "Good morning. Let's see those dice.", "Up and at 'em. Roll the bones.", "The sun's up, and so are the prices.", "Morning, everybody. Try to land somewhere you can afford."],
+  dusk: ["The lights are coming on. Roll again.", "Night shift. Dice, please.", "Second roll of the day. You know what to do. Statistically, you don't.", "Sun's going down. One more trip around the Strip."],
+  move: ["And they're off.", "Here we go.", "Watch your step.", "Keep it moving."],
+  pay: ["Payday!", "Somebody got paid.", "Money for nothing. My favorite kind."],
+  buy: ["Sold! To the brave one.", "That's a done deal.", "Congratulations. You're in the hospitality business.", "Bought. No refunds. I mean it.", "Another landlord is born."],
+  skip: ["No? Fine. It goes to auction.", "Passed. Let's see who wants it."],
+  auction: ["Auction! Get those thumbs ready.", "All right, who wants it? Don't be shy.", "Going to auction. Bid like it's your cousin's money.", "Let's open the bidding."],
+  bid: ["Do I hear more?", "Now we're talking.", "Ooh. Somebody woke up.", "That's a real number."],
+  going: ["Going once.", "Last chance, folks.", "Anybody else?"],
+  sold: ["Sold!", "And it's gone!", "Sold! Try to look happy about it."],
+  nosale: ["Nobody? Really? I've seen worse. I live in worse.", "No sale. It'll still be here tomorrow, sad and empty."],
+  catch: ["Check your properties, folks. Somebody might be on one.", "Landlords, look alive. Who's at your place?", "Somebody's somewhere they shouldn't be. Check the board.", "Eyes on the street, please. Rent doesn't collect itself."],
+  caught: ["Gotcha!", "Caught red handed.", "There they are!", "That's a landlord with good eyesight."],
+  wrong: ["That is an innocent person.", "Wrong. They don't even live there.", "False alarm. Apologize. With cash."],
+  slip: ["And somebody walked right out the front door.", "Somebody owes rent and nobody noticed. I noticed.", "Free night at the hotel. Beautiful work."],
+  bill: ["You can pay it, or you can play for it.", "Double or nothing? The house would love that.", "Pay up, or roll the dice on it. Sometimes literally."],
+  play: ["Oh, we've got a gambler.", "Here we go. Double or nothing.", "Bold. I respect it. I don't recommend it."],
+  won: ["Beat the house! On the house!", "Nothing owed. Walk away. Walk away now.", "Well, how about that."],
+  lost: ["Ouch. That's double.", "And that's why the buildings are so nice.", "The house thanks you. The house always thanks you."],
+  short: ["Somebody's a little light.", "Uh oh. Somebody checked their pockets.", "We have a cash problem. Not me. I'm fine."],
+  broke: ["And that's a bankruptcy! Cue the dynamite.", "Broke! Happens to everybody. Mostly to you.", "Down it all comes. Fresh start, two thousand dollars, and a debt to a friend."],
+  evening: ["Night time. Build, borrow, make a deal. Do something you'll regret.", "Doors are open, deals are on. Talk to each other.", "All right, the real game. Who wants to make a deal?", "Business hours. Build something ugly."],
+  hurry: ["Wrap it up, folks.", "Last call for deals."],
+  deal: ["We have a deal!", "Shake on it. No take backs.", "A deal's a deal. Even that one."],
+  nodeal: ["No deal. Ouch.", "Turned down cold."],
+  build: ["Going up!", "Look at that. Bigger is always better.", "Somebody call the fire marshal. Actually, don't.", "New construction. Hard hats on."],
+  mega: ["Would you look at that. A mega resort! You can see it from space. Space asked us to turn it down."],
+  set: ["That's the whole district! Rent just went up, everybody."],
+  t_audit: ["The Tax Man just got a tip about somebody. Anonymous, of course.", "Audit! Somebody made a phone call."], t_sue: ["We have a lawsuit! See you in court.", "Somebody's getting sued. Finally, some culture."], t_inlaws: ["Oh no. The in laws are here. And they brought the R V.", "The in laws have arrived. There goes the neighborhood."], t_health: ["The health inspector found something in the kitchen. It waved at him.", "Closed by the health inspector. Don't ask about the soup."], t_dark: ["Lights out! A whole district just went dark.", "Somebody pulled the plug on an entire block."], t_valet: ["The valet mixed up the tickets. Two of you just traded places.", "Wait. Whose car is this?"], t_vip: ["Somebody hired a very convincing fake concierge. You'll find out.", "There's a new concierge in town, and he seems shady."], t_shrimp: ["Somebody ate the bad shrimp. Slow day tomorrow.", "Never trust a two dollar shrimp cocktail."], t_pick: ["Check your pockets. Somebody's lighter.", "A wallet just changed hands."], t_snoop: ["Housekeeping knows all your secrets now.", "Somebody ordered room service. For someone else's room."], t_swap: ["That deed looks a little crooked. Two casinos just traded owners.", "I'm not a lawyer, but that signature is in crayon."], t_quiet: ["Somebody's up to something."],
+  blocked: ["Objection! That one had a good lawyer.", "Dirty trick denied. Lawyers. Can't live without them, apparently."],
+  ballot: ["Time to change the rules. Vote on your phone.", "It's your town. Vote in a new rule.", "New rule time. Choose something you'll complain about later."],
+  busted: ["Ooh. Somebody says somebody broke the rule.", "We have an accusation! Jury, vote."], guilty: ["Guilty! Two hundred dollars.", "The jury has spoken. Pay up."], free: ["Not guilty. Now the snitch pays.", "Case dismissed."],
+  jackpot: ["Jackpot! The whole thing!", "Jackpot! Somebody get a bigger bucket!"], half: ["That's half the pot. Not bad for pulling a lever.", "Two cherries and a check."], tax: ["The Tax Man says hello.", "The Tax Man was in the area."], alley: ["Down a dark alley. Good things happen there. I'm told.", "Somebody just made a friend in the alley."], guard: ["Security would like a word.", "Come with us, please. No, bring the drink."], plane: ["Next stop, anywhere.", "Somebody's got a plane ticket."],
+  halfway: ["That's halfway, folks. Some of you are doing great. Some of you are here for the company."],
+  last: ["This is the last day. If you've been saving it, stop.", "Final day! Spend it, sell it, or cry about it."],
+  finale: ["That's it. Closing time. Let's count the money.", "The Strip is closed. Everybody out. Let's see who's rich."], goal: ["And now the secret goals.", "Here come the secrets."], winner: ["We have a winner! They own the town. You just live here.", "Ladies and gentlemen, the new owner of Las Vegas. Ish."],
+};
+CASINOS.forEach(c => { LINES['c' + c.id] = [c.name + (c.name.endsWith('!') ? '' : '.')]; });
+for (const id in RULES) LINES['r_' + id] = [`New house rule. ${RULES[id].n}. ${RULES[id].d}`.replace('$300', 'three hundred dollars').replace('$200', 'two hundred dollars').replace('$400', 'four hundred dollars').replace('$250', 'two hundred fifty dollars').replace('$500', 'five hundred dollars').replace('$100', 'a hundred dollars')];
+const say = t => t.replace(/\$(\d+)/g, (_, n) => ({ 100: 'a hundred', 150: 'a hundred fifty', 200: 'two hundred', 250: 'two hundred fifty', 300: 'three hundred', 350: 'three hundred fifty', 400: 'four hundred', 450: 'four hundred fifty', 500: 'five hundred', 700: 'seven hundred' }[n] + ' dollars')).replace('A C', 'A C').replace('114', 'a hundred fourteen');
+LUCKY.forEach((c, i) => { LINES['l' + i] = [say(c.t)]; }); for (const id in NEWS) if (NEWS[id].d) DISTRICTS.forEach((d, i) => { LINES[`n_${id}_${i}`] = [say(NEWS[id].t.replace('{d}', d.name))]; }); else if (id !== 'calm') LINES['n_' + id] = [say(NEWS[id].t)];

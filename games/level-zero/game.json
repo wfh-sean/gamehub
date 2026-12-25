@@ -1,0 +1,1 @@
+{ "order": 4, "name": "Level Zero", "tag": "Lost in endless hallways. Find the elevator before it finds you.", "how": "First-person scares on your phone, security cameras on the TV", "min": 1, "max": 8, "time": "10 to 15 min", "color": "#6b5a1e", "build": "node build.mjs" }

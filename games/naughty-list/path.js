@@ -1,0 +1,1 @@
+export const join = (...a) => a.filter(Boolean).join('/').replace(/\/+/g, '/'), basename = f => f.split('/').pop(), dirname = f => f.replace(/\/[^/]*$/, ''); export default { join, basename, dirname };

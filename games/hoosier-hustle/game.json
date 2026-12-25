@@ -1,0 +1,1 @@
+{ "order": 1, "name": "Hoosier Hustle", "tag": "Race a truck across Indiana with a tornado on your tail.", "how": "Quick minigames, shortcuts and flying cows", "min": 2, "max": 8, "time": "10 to 18 min", "color": "#8e2318", "build": "node boot.mjs && node hub.mjs", "font": ["Bevan", "bevan/files/bevan-latin-400-normal.woff2"] }

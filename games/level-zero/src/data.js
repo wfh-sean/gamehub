@@ -1,0 +1,8 @@
+export const COL = ['#c9a227', '#b0483a', '#4f86a8', '#5f8f55', '#c77f9b', '#8a78b8', '#4d9c90', '#c9793a'];
+export const PLACE = { office: 'The Offices', pool: 'The Pool Rooms', garage: 'The Parking Garage', party: 'The Party Floor' };
+export const RULE = { ears: ['It hears you', 'Running is loud. Walking is quieter. Standing still is silent.'], eyes: ['It hunts light', 'It hears badly, but it can see a flashlight from far away.'], still: ['It moves when you blink', 'It freezes while someone is looking at it. Don’t look away.'] };
+export const TWIST = { map: ['The map is wrong', 'The TV map is mirrored.'], bat: ['Dying batteries', 'Flashlights are weak and cut out.'], dark: ['Blackout', 'The ceiling lights fail much sooner.'], cams: ['Bad reception', 'The security cameras keep dropping out.'], two: ['There are two', 'You will hear both of them.'], calm: ['A quiet night', 'Nothing extra is wrong. That’s suspicious.'] };
+export const { max, min, abs, floor, hypot, sin, cos, atan2, random: rnd } = Math, one = a => a[rnd() * a.length | 0], mix = a => { a = [...a]; for (let i = a.length; i--;) { const j = rnd() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const esc = s => String(s).replace(/[&<>'"]/g, c => '&#' + c.charCodeAt(0) + ';'), $ = s => document.querySelector(s), turn = (a, b) => { let d = (b - a) % 6.28319; if (d > 3.14159) d -= 6.28319; if (d < -3.14159) d += 6.28319; return d; };
+const xor = (s, k) => [...s].map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ ((k.charCodeAt(i % k.length) + i * 7) & 127))).join('');
+export const veil = (o, k) => btoa(xor(JSON.stringify(o).replace(/[^ -~]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')), k)), unveil = (s, k) => JSON.parse(xor(atob(s), k));

@@ -1,0 +1,30 @@
+export const COL = ['#f2684a', '#f4b942', '#3fa7d6', '#7bc043', '#ef8fb5', '#a786df', '#35c2ae', '#ff9f45', '#c98d5a', '#6f8ff2', '#c3d94e', '#ff6f91'];
+// How fast each ride is on each kind of deck. 1 is normal.
+export const RIDES = {
+  flip: { n: 'Flip-flops', g: 'Stairs and crowds', b: 'Slips on wet deck', deck: 1.07, wet: .85, pool: .73, stairs: 1.29, crowd: 1.13, ramp: .99 },
+  scooter: { n: 'Mobility scooter', g: 'Flat deck and ramps', b: 'Hates stairs and pools', deck: 1.45, wet: 1.15, pool: .64, stairs: .66, crowd: .93, ramp: 1.43 },
+  float: { n: 'Pool float', g: 'Pools and wet deck', b: 'Slow on dry deck', deck: .77, wet: 1.21, pool: 1.25, stairs: .8, crowd: .88, ramp: 1.05 },
+  fins: { n: 'Scuba fins', g: 'Unbeatable in pools', b: 'Clumsy everywhere else', deck: .85, wet: 1.08, pool: 1.88, stairs: .77, crowd: .87, ramp: .83 },
+  cart: { n: 'Room service cart', g: 'Ramps and crowds', b: 'Slow to get going', deck: 1.16, wet: 1.12, pool: .67, stairs: .8, crowd: 1.53, ramp: 1.85 },
+};
+export const PIECES = [['Shuffleboard', 'deck'], ['Jogging track', 'deck'], ['Mini golf', 'deck'], ['Promenade', 'deck'], ['Wet floor', 'wet'], ['Splash pad', 'wet'], ['Spilled daiquiri', 'wet'], ['Mop crew', 'wet'], ['Wave pool', 'pool'], ['Hot tub', 'pool'], ['Lazy river', 'pool'], ['Kiddie pool', 'pool'], ['Grand staircase', 'stairs'], ['Broken escalator', 'stairs'], ['Crew stairs', 'stairs'], ['Conga line', 'crowd'], ['Photo line', 'crowd'], ['Bingo crowd', 'crowd'], ['Napkin folding class', 'crowd'], ['Gangway', 'ramp'], ['Water slide', 'ramp'], ['Skate ramp', 'ramp']];
+export const DAYS = [['embark', 'Embarkation Day', 'The race to your cabin'], ['sea', 'Sea Day', 'Nowhere to go but the pool'], ['port', 'Port Day', 'You’re late and the ship is leaving'], ['formal', 'Formal Night', 'No running in the tuxedo'], ['buffet', 'The Buffet Stampede', 'Final race. Prizes and missions pay double']];
+export const RULES = {
+  normal: ['Smooth sailing', 'Nothing strange today. Enjoy it while it lasts.'], back: ['We’re going backwards', 'The captain missed the turn. The whole course runs in reverse.'], swap: ['Everybody swap rides', 'You’ll race the ride picked by the person before you. Choose something awful.'], last: ['Last place wins', 'Slowest passenger takes first prize. Bets too.'],
+  rough: ['Rough seas', 'The ship tips over and over. Hold on to something.'], gulls: ['Seagull season', 'They’re back. They’re hungry.'], wax: ['Fresh wax', 'Every dry deck is now a wet deck.'], party: ['Pool party', 'Every crowd has jumped in. Those are pools now.'], buzz: ['Free energy drinks', 'Tapping is way stronger, and so are the naps.'],
+  quiet: ['Quiet hours', 'Tapping does nothing. Sit back and pray.'], sprint: ['Short on time', 'The course is cut almost in half.'], long: ['Long shot special', 'Every racer pays 5 to 1.'],
+};
+export const ITEMS = {
+  espresso: ['Espresso', 'Faster for the next race', 3], hat: ['Propeller hat', 'A little faster all game', 6], grip: ['Grippy socks', 'No trouble on wet deck, all game', 4], arms: ['Arm floaties', 'Better in pools, all game', 4], lanyard: ['VIP lanyard', 'Crowds part for you, all game', 4], knees: ['Knee pads', 'Better on stairs, all game', 4], legs: ['Sea legs', 'Tilting never moves you, all game', 4],
+  brolly: ['Cocktail umbrella', 'Blocks the next two bad things', 3], early: ['Priority boarding', 'Head start next race', 4], pillow: ['Neck pillow', 'Naps are half as long, all game', 3], loyal: ['Loyalty card', '+2 chips after every race', 4], host: ['Casino host', 'Winning bets pay 3 extra', 4],
+  colada: ['Piña colada', 'Trick: trips whoever is just ahead', 3, 1], conga: ['Conga line', 'Trick: drags first place backwards', 4, 1], gull: ['Bag of fries', 'Trick: seagulls attack first place', 3, 1], page: ['Guest Services', 'Trick: first place has to turn around', 4, 1], photo: ['Photo op', 'Trick: everyone ahead of you stops to pose', 5, 1], rope: ['Rope swing', 'Trick: trade places with whoever is ahead', 5, 1], whistle: ['Lifeguard whistle', 'Trick: everyone else has to walk', 4, 1], cannon: ['T-shirt cannon', 'Trick: launches you forward', 4, 1],
+};
+export const BODIES = ['Sunburned dad', 'Sun hat grandma', 'Lobster', 'Hot dog', 'Towel elephant', 'Pineapple', 'Shark', 'Penguin', 'Octopus', 'Life vest cat', 'Ice cream', 'Sandcastle'];
+export const STICK = ['Shades', 'Mustache', 'Sun hat', 'Snorkel', 'Lei', 'Fanny pack', 'Bow tie', 'Crown'];
+export const PENS = ['#14304a', '#ffffff', '#e2402b', '#f4b942', '#2f9e5b', '#2f7fd0', '#ee7fb0', '#7a4a26'];
+const A = ['Buffet', 'Poolside', 'Bingo', 'Karaoke', 'Balcony', 'Lido', 'Captain', 'Sunburnt', 'Seasick', 'Sleepy', 'Midnight', 'Soggy', 'Tipsy', 'Lucky'], B = ['Brenda', 'Phil', 'Doris', 'Kevin', 'Gary', 'Linda', 'Earl', 'Peggy', 'Randy', 'Barb', 'Stan', 'Trudy', 'Walt', 'Dot'];
+export const one = a => a[Math.floor(Math.random() * a.length)], mix = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--);[a[i], a[j]] = [a[j], a[i]]; } return a; }, fun = () => one(A) + ' ' + one(B);
+export const FACTS = ['Has already lost the room key.', 'Packed eleven swimsuits and no socks.', 'Thinks this is an airport.', 'Banned from the omelet station.', 'Once won a raffle and never stopped talking about it.', 'Reserved nine chairs with one towel.', 'Is wearing sunscreen from 2009.', 'Calls the captain “chief.”', 'Has been in the hot tub since Tuesday.', 'Ate the display shrimp.', 'Brought their own ketchup.', 'Asked if the ocean is heated.', 'Got locked in the sauna. Twice.', 'Only came for the soft serve.', 'Claims to know a shortcut.', 'Is not technically a passenger.'];
+export const MISSIONS = {
+  behind: ['Finish right behind {x}', 6], beat: ['Finish ahead of {x}', 4], next: ['Finish right next to {x}, ahead or behind', 5], half: ['Be in first place at the halfway sign', 6], third: ['Finish exactly third', 6], hurt: ['Get knocked around at least twice', 5], nap: ['Take a nap and still beat somebody', 5], tapper: ['Tap 50 times without falling asleep', 5], flop: ['Finish dead last', 7],
+};

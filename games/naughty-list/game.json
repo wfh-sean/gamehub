@@ -1,0 +1,1 @@
+{ "order": 0.6, "name": "The Naughty List", "tag": "A party quiz where every question is about the people in the room.", "how": "Vote, lie, draw and get roasted by Santa", "min": 3, "max": 10, "time": "20 to 50 min", "color": "#8e1f2b", "build": "node build.mjs quiz", "font": ["Shrikhand", "shrikhand/files/shrikhand-latin-400-normal.woff2"] }

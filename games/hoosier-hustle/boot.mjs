@@ -1,0 +1,3 @@
+import fs from 'fs';import c from 'crypto';const H=s=>c.createHash('sha256').update(s).digest('hex'),W=JSON.parse(fs.readFileSync('want.json','utf8'));let bad=0;const s=W.p.map((w,i)=>{const t=fs.readFileSync(`d${i}.txt`,'utf8');if(!H(t).startsWith(w)){bad++;const a=[];for(let k=0;k<t.length;k+=400)a.push(H(t.slice(k,k+400)).slice(0,4));console.log('MISMATCH',i,t.length,a.join(' '));}return t;}).join('');
+if(H(s)!==W.all){console.log('whole file differs',s.length);process.exit(1);}console.log(bad?'pieces shifted, whole ok':'all pieces ok');
+const p=s.replace(/\u00a8/g,'"').replace(/\u00a6/g,'\\').replace(/\u00a7/g,'\n').split('\u00a4');for(let i=0;i<p.length;i+=2)fs.writeFileSync(p[i],p[i+1]);await import('./steps.mjs');
