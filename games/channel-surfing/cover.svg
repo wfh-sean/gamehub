@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="390" viewBox="0 0 300 390">
+<defs>
+<pattern id="channel-surfing-dot" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.4" fill="#8352de"/></pattern>
+</defs>
+<path fill="#5325ae" d="M0 0h300v390H0z"/>
+<path fill="url(#channel-surfing-dot)" d="M0 0h300v390H0z"/>
+<path fill="#311779" d="M150 215 0 170v-55zm0 0L0 290v65zm0 0 150-90v60zm0 0 150 115v-60z"/>
+<g transform="rotate(-7 150 160)" font-family="Bowlby,Arial Black,sans-serif" font-size="45" text-anchor="middle" stroke-linejoin="round" paint-order="stroke" stroke="#170f33" stroke-width="10">
+<text x="150" y="78" fill="#fff9e4" textLength="252" lengthAdjust="spacingAndGlyphs">CHANNEL</text>
+<text x="150" y="130" fill="#ffe040" font-size="54" textLength="252" lengthAdjust="spacingAndGlyphs">SURFING</text></g>
+<g stroke="#160e32" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="rotate(8 147 250)">
+<path d="M100 156l42 52 52-65" fill="none"/><circle cx="100" cy="156" r="6" fill="#ffe040"/><circle cx="194" cy="143" r="6" fill="#ffe040"/>
+<rect x="57" y="200" width="198" height="137" rx="22" fill="#160e32"/>
+<rect x="48" y="190" width="198" height="137" rx="22" fill="#ff528f"/>
+<rect x="62" y="204" width="139" height="109" rx="23" fill="#30efdf"/>
+<path d="M69 242h124M76 241l8 24h31l10-24m14 0 8 24h30l10-24" fill="#160e32"/>
+<path d="M120 280q14 18 28-2" fill="none"/>
+<path d="M96 245l-9 12m76-12-9 12" stroke="#fff" stroke-width="4"/>
+<circle cx="223" cy="221" r="10" fill="#ffe040"/><circle cx="223" cy="252" r="10" fill="#fff"/>
+<path d="M216 280h14m-14 10h14m-14 10h14"/>
+</g>
+<path fill="#ffe040" d="M8 189l31-34-9 26h15L9 223l13-34zm257 72 23-36-4 28h13l-34 36 13-28z"/>
+<path fill="#fff" d="M27 298l5 15 15 5-15 4-5 16-4-16-16-4 16-5zm235-145 5 15 15 5-15 4-5 16-4-16-16-4 16-5z"/>
+</svg>

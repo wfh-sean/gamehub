@@ -1,0 +1,12 @@
+{
+  "name": "Channel Surfing",
+  "order": 10,
+  "color": "#5325ae",
+  "min": 2,
+  "max": 12,
+  "tag": "Six shows. One remote. Rule the airwaves!",
+  "how": "Cook, forecast, write headlines and bet your ratings in a shuffled night of cable TV.",
+  "time": "6 to 25 min",
+  "build": "node build.mjs",
+  "live": ["surf-live"]
+}
